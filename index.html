@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ortiz Venture Holdings LLC - intelligent software platforms for market intelligence, workforce analytics, and legal intelligence."
+    />
+    <title>Ortiz Venture Holdings LLC</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Optional requested libraries. The page does not depend on them to render. -->
+    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script defer src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script defer src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script defer src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+
+    <style>
+      :root {
+        --ink: #061b46;
+        --navy: #06266c;
+        --blue: #0478d7;
+        --blue-2: #0b8ff0;
+        --cyan: #20e7ff;
+        --ice: #eefbff;
+        --white: #ffffff;
+        --glass: rgba(255, 255, 255, 0.24);
+        --glass-strong: rgba(255, 255, 255, 0.76);
+        --line: rgba(204, 249, 255, 0.76);
+        --shadow: rgba(0, 39, 112, 0.24);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--white);
+        font-family: "Barlow", Arial, sans-serif;
+        background:
+          radial-gradient(circle at 16% 12%, rgba(95, 229, 255, 0.36), transparent 30rem),
+          radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.3), transparent 28rem),
+          linear-gradient(135deg, #06266c 0%, #0478d7 44%, #c9f6ff 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        pointer-events: none;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(to bottom, black 0%, transparent 70%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 32px));
+        margin-inline: auto;
+      }
+
+      .nav {
+        position: fixed;
+        z-index: 20;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(1180px, calc(100% - 24px));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+        box-shadow:
+          0 24px 70px var(--shadow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78),
+          0 0 26px rgba(32, 231, 255, 0.24);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+      }
+
+      .logo {
+        font-size: 34px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-shadow: 0 0 18px rgba(32, 231, 255, 0.7);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: rgba(255, 255, 255, 0.94);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .nav-links a {
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: #effdff;
+        text-shadow: 0 0 12px rgba(32, 231, 255, 0.9);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 14px;
+        font-weight: 800;
+        border: 1px solid rgba(218, 253, 255, 0.9);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        white-space: nowrap;
+      }
+
+      .button svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .button.primary {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(13, 221, 255, 0.98), rgba(16, 118, 232, 0.82));
+        box-shadow:
+          0 0 22px rgba(32, 231, 255, 0.56),
+          0 18px 44px rgba(2, 38, 109, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .button.primary::before {
+        content: "";
+        position: absolute;
+        inset: -60% -25%;
+        z-index: -1;
+        transform: translateX(-70%) rotate(18deg);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+        transition: transform 0.65s ease;
+      }
+
+      .button.primary:hover::before {
+        transform: translateX(70%) rotate(18deg);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.16);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 0 22px rgba(32, 231, 255, 0.18);
+      }
+
+      .button:hover {
+        transform: translateY(-3px);
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        padding: 128px 0 80px;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 48% 42%, rgba(255, 255, 255, 0.22), transparent 26rem),
+          linear-gradient(to bottom, rgba(3, 20, 58, 0.02), rgba(3, 20, 58, 0.18) 58%, rgba(238, 251, 255, 0.96) 100%);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(380px, 1.08fr);
+        align-items: center;
+        gap: 44px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 740px;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: clamp(58px, 8vw, 112px);
+        line-height: 0.96;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-shadow: 0 14px 34px rgba(2, 23, 74, 0.32);
+      }
+
+      .glow-word {
+        color: var(--cyan);
+        text-shadow: 0 0 30px rgba(32, 231, 255, 0.78);
+      }
+
+      .subheadline {
+        max-width: 590px;
+        margin-top: 28px;
+        font-size: clamp(18px, 2vw, 21px);
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.94);
+        text-shadow: 0 6px 18px rgba(0, 31, 86, 0.26);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 520px;
+        margin-top: 36px;
+      }
+
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+        box-shadow:
+          0 24px 70px var(--shadow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8),
+          0 0 26px rgba(32, 231, 255, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+
+      .stat svg {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 auto;
+        color: #edfeff;
+        filter: drop-shadow(0 0 10px rgba(32, 231, 255, 0.7));
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 40px;
+        line-height: 1;
+        color: #dffcff;
+        text-shadow: 0 0 16px rgba(32, 231, 255, 0.72);
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 4px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .reveal {
+        animation: revealUp 0.8s both cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .delay-1 {
+        animation-delay: 0.12s;
+      }
+
+      .delay-2 {
+        animation-delay: 0.22s;
+      }
+
+      .delay-3 {
+        animation-delay: 0.34s;
+      }
+
+      .delay-4 {
+        animation-delay: 0.46s;
+      }
+
+      .visual {
+        position: relative;
+        min-height: 520px;
+        perspective: 1200px;
+      }
+
+      .hq-stage {
+        position: relative;
+        width: min(100%, 650px);
+        aspect-ratio: 1 / 0.92;
+        margin-inline: auto;
+      }
+
+      .building-glow {
+        position: absolute;
+        inset: 8% 3% 0;
+        border-radius: 44% 44% 18% 18%;
+        background: radial-gradient(circle, rgba(68, 237, 255, 0.44), transparent 60%);
+        filter: blur(28px);
+        animation: pulseGlow 5s ease-in-out infinite;
+      }
+
+      .building-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 24px 42px rgba(0, 31, 91, 0.32));
+      }
+
+      .window-line {
+        stroke-dasharray: 7 8;
+        animation: lineDrift 9s linear infinite;
+      }
+
+      .neon-edge {
+        filter: drop-shadow(0 0 6px rgba(32, 231, 255, 0.88)) drop-shadow(0 0 16px rgba(32, 231, 255, 0.54));
+      }
+
+      .scan-line {
+        position: absolute;
+        left: 19%;
+        right: 11%;
+        top: 9%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.94), var(--cyan), transparent);
+        box-shadow: 0 0 20px rgba(32, 231, 255, 0.9);
+        animation: scan 4.5s ease-in-out infinite;
+      }
+
+      .beam {
+        position: absolute;
+        height: 3px;
+        width: 64%;
+        left: 18%;
+        bottom: 9%;
+        transform: rotate(-7deg);
+        background: linear-gradient(90deg, transparent, rgba(32, 231, 255, 0.95), transparent);
+        box-shadow: 0 0 18px rgba(32, 231, 255, 0.72);
+        animation: beamMove 6s ease-in-out infinite;
+      }
+
+      .float-card {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 176px;
+        padding: 13px 15px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.16));
+        box-shadow:
+          0 24px 70px rgba(1, 25, 75, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.82),
+          0 0 26px rgba(32, 231, 255, 0.24);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        color: white;
+        font-weight: 800;
+        text-shadow: 0 1px 18px rgba(0, 46, 114, 0.5);
+        animation: floatCard 6s ease-in-out infinite;
+      }
+
+      .float-card svg {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        filter: drop-shadow(0 0 10px rgba(32, 231, 255, 0.75));
+      }
+
+      .card-one {
+        top: 13%;
+        right: 0;
+      }
+
+      .card-two {
+        top: 38%;
+        left: 2%;
+        animation-delay: -1.4s;
+      }
+
+      .card-three {
+        top: 55%;
+        right: 4%;
+        animation-delay: -2.7s;
+      }
+
+      .card-four {
+        left: 15%;
+        bottom: 9%;
+        animation-delay: -3.5s;
+      }
+
+      .platforms {
+        padding: 86px 0 88px;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 50% 0%, rgba(32, 231, 255, 0.22), transparent 21rem),
+          linear-gradient(180deg, rgba(242, 252, 255, 0.98), #e8f8ff 58%, #d8f2ff 100%);
+      }
+
+      .section-line {
+        width: 160px;
+        height: 4px;
+        margin: 0 auto 22px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, #20e7ff, transparent);
+        box-shadow: 0 0 20px rgba(32, 231, 255, 0.75);
+      }
+
+      h2 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: clamp(50px, 7vw, 78px);
+        font-weight: 400;
+        line-height: 0.98;
+        text-align: center;
+        color: var(--ink);
+      }
+
+      h2 span {
+        display: block;
+        color: var(--blue-2);
+        text-shadow: 0 0 18px rgba(32, 231, 255, 0.28);
+      }
+
+      .platform-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+        margin-top: 46px;
+      }
+
+      .platform-card {
+        min-width: 0;
+        padding: 30px;
+        text-align: center;
+        border: 1px solid rgba(15, 183, 255, 0.36);
+        border-radius: 26px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(215, 246, 255, 0.66)),
+          radial-gradient(circle at 25% 15%, rgba(32, 231, 255, 0.26), transparent 18rem);
+        box-shadow:
+          0 24px 70px rgba(1, 25, 75, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 0 26px rgba(32, 231, 255, 0.15);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .platform-card:hover {
+        transform: translateY(-12px) scale(1.015);
+        box-shadow: 0 30px 80px rgba(5, 116, 205, 0.22), 0 0 32px rgba(32, 231, 255, 0.35);
+      }
+
+      .platform-icon {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto;
+        color: #087ee8;
+        border: 1px solid rgba(33, 164, 255, 0.28);
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(202, 239, 255, 0.74));
+        box-shadow: 0 16px 34px rgba(5, 82, 162, 0.14), inset 0 1px 0 white;
+      }
+
+      .platform-icon svg {
+        width: 40px;
+        height: 40px;
+      }
+
+      h3 {
+        margin-top: 24px;
+        font-size: 28px;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .platform-card p {
+        margin-top: 6px;
+        color: var(--blue-2);
+        font-weight: 800;
+      }
+
+      .tags {
+        display: grid;
+        gap: 11px;
+        margin-top: 26px;
+        text-align: left;
+      }
+
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid rgba(16, 118, 232, 0.18);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.7);
+        color: #0b2d68;
+        font-weight: 600;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      }
+
+      .tag svg {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+        color: #087ee8;
+      }
+
+      .footer {
+        padding: 30px 16px;
+        text-align: center;
+        background: linear-gradient(90deg, #03245e, #0757af 42%, #03245e);
+      }
+
+      .footer-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: min(800px, 100%);
+        margin: 0 auto 12px;
+      }
+
+      .footer-mark::before,
+      .footer-mark::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, transparent, rgba(195, 250, 255, 0.86));
+      }
+
+      .footer-mark::after {
+        background: linear-gradient(90deg, rgba(195, 250, 255, 0.86), transparent);
+      }
+
+      .footer-logo {
+        font-size: 40px;
+        line-height: 1;
+        font-weight: 800;
+        text-shadow: 0 0 16px rgba(32, 231, 255, 0.7);
+      }
+
+      .footer p {
+        font-size: 16px;
+        font-weight: 600;
+        color: #effdff;
+      }
+
+      svg {
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      @keyframes revealUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+          filter: blur(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          opacity: 0.62;
+          transform: scale(0.98);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.04);
+        }
+      }
+
+      @keyframes lineDrift {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+
+      @keyframes scan {
+        0%,
+        100% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        12%,
+        82% {
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(330px);
+        }
+      }
+
+      @keyframes beamMove {
+        0%,
+        100% {
+          opacity: 0.45;
+          transform: translateY(0) rotate(-7deg);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-22px) rotate(-7deg);
+        }
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 34px);
+        }
+        50% {
+          transform: translate3d(0, -16px, 34px);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .visual {
+          min-height: 460px;
+        }
+
+        .platform-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .platform-card {
+          max-width: 620px;
+          margin-inline: auto;
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .shell {
+          width: min(100% - 24px, 1180px);
+        }
+
+        .nav {
+          width: calc(100% - 18px);
+          padding: 10px 11px;
+          border-radius: 15px;
+        }
+
+        .logo {
+          font-size: 30px;
+        }
+
+        .nav .button {
+          min-height: 42px;
+          padding: 0 12px;
+          font-size: 13px;
+        }
+
+        .hero {
+          padding-top: 112px;
+        }
+
+        h1 {
+          font-size: clamp(48px, 16vw, 72px);
+        }
+
+        .hero-actions,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions {
+          display: grid;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .visual {
+          min-height: 380px;
+        }
+
+        .hq-stage {
+          width: min(112%, 450px);
+          transform: translateX(-3%);
+        }
+
+        .float-card {
+          min-width: 0;
+          max-width: 142px;
+          gap: 8px;
+          padding: 9px;
+          border-radius: 14px;
+          font-size: 12px;
+          line-height: 1.08;
+        }
+
+        .float-card svg {
+          width: 26px;
+          height: 26px;
+        }
+
+        .card-one {
+          right: 2%;
+          top: 14%;
+        }
+
+        .card-two {
+          left: 0;
+          top: 40%;
+        }
+
+        .card-three {
+          right: 0;
+          top: 60%;
+        }
+
+        .card-four {
+          left: 13%;
+          bottom: 6%;
+        }
+
+        .platforms {
+          padding: 70px 0;
+        }
+
+        .platform-card {
+          padding: 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="nav" aria-label="Primary navigation">
+        <a class="logo" href="#home" aria-label="Ortiz Venture Holdings home">ov</a>
+        <nav class="nav-links" aria-label="Site sections">
+          <a href="#home">Home</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#headquarters">Innovation</a>
+          <a href="#footer">Company</a>
+          <a href="#footer">Contact</a>
+        </nav>
+        <a class="button primary" href="#platforms">
+          Request a Demo
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+        </a>
+      </header>
+
+      <main>
+        <section id="home" class="hero">
+          <div class="shell hero-grid">
+            <div>
+              <h1 class="reveal">
+                Build The Future From One <span class="glow-word">Intelligent</span> Headquarters
+              </h1>
+              <p class="subheadline reveal delay-1">
+                A premium digital home for MarketPulse IQ, TipPulse Manager, and CaseWorth AI &mdash; built to look elegant,
+                futuristic, responsive, and alive in every browser.
+              </p>
+
+              <div class="hero-actions reveal delay-2">
+                <a class="button primary" href="#platforms">
+                  Explore Platforms
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+                </a>
+                <a class="button secondary" href="#headquarters">
+                  View Headquarters
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 21V7l8-4 8 4v14" />
+                    <path d="M9 21v-6h6v6" />
+                    <path d="M8 9h.01M12 9h.01M16 9h.01M8 13h.01M16 13h.01" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="stats reveal delay-3" aria-label="Company platform stats">
+                <div class="stat">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                  <div><strong>3+</strong><span>Flagship Platforms</span></div>
+                </div>
+                <div class="stat">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <div><strong>24/7</strong><span>AI Business Systems</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="headquarters" class="visual reveal delay-4" aria-label="Futuristic glass headquarters visual">
+              <div class="hq-stage">
+                <div class="building-glow"></div>
+                <svg class="building-svg" viewBox="0 0 680 620" role="img" aria-label="Futuristic glass innovation headquarters building">
+                  <defs>
+                    <linearGradient id="glassTower" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                      <stop offset="38%" stop-color="#70dfff" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#064aa7" stop-opacity="0.82" />
+                    </linearGradient>
+                    <linearGradient id="sideGlass" x1="0" x2="1">
+                      <stop offset="0%" stop-color="#baf7ff" stop-opacity="0.52" />
+                      <stop offset="100%" stop-color="#075ac7" stop-opacity="0.75" />
+                    </linearGradient>
+                    <linearGradient id="neonStroke" x1="0" x2="1">
+                      <stop offset="0%" stop-color="#e8ffff" />
+                      <stop offset="45%" stop-color="#19e8ff" />
+                      <stop offset="100%" stop-color="#1b82ff" />
+                    </linearGradient>
+                    <filter id="softGlow">
+                      <feGaussianBlur stdDeviation="3.5" result="coloredBlur" />
+                      <feMerge>
+                        <feMergeNode in="coloredBlur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <path d="M334 42 554 185 604 540 352 584 82 546 133 174Z" fill="rgba(255,255,255,.08)" stroke="none" />
+                  <path d="M334 42 498 160 524 520 342 574 314 146Z" fill="url(#glassTower)" stroke="url(#neonStroke)" stroke-width="3" class="neon-edge" />
+                  <path d="M134 174 314 146 342 574 80 545Z" fill="url(#sideGlass)" stroke="url(#neonStroke)" stroke-width="3" class="neon-edge" />
+                  <path d="M498 160 604 222 604 540 524 520Z" fill="rgba(127,224,255,.44)" stroke="url(#neonStroke)" stroke-width="3" class="neon-edge" />
+                  <path d="M334 42 314 146 134 174 236 106Z" fill="rgba(255,255,255,.58)" stroke="rgba(233,254,255,.82)" />
+
+                  <path d="M322 122 554 540" stroke="#20e7ff" stroke-width="8" stroke-opacity="0.75" filter="url(#softGlow)" />
+                  <path d="M176 520 502 164" stroke="#e9ffff" stroke-width="8" stroke-opacity="0.72" filter="url(#softGlow)" />
+                  <path d="M112 392 586 318" stroke="#20e7ff" stroke-width="5" stroke-opacity="0.78" filter="url(#softGlow)" />
+                  <path d="M226 116 468 555" stroke="#0bcfff" stroke-width="3" stroke-opacity="0.72" />
+
+                  <path class="window-line" d="M118 215 C220 196, 394 202, 583 228" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 253 C220 230, 394 236, 583 262" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 291 C220 264, 394 270, 583 296" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 329 C220 298, 394 304, 583 330" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 367 C220 332, 394 338, 583 364" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 405 C220 366, 394 372, 583 398" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 443 C220 400, 394 406, 583 432" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+                  <path class="window-line" d="M118 481 C220 434, 394 440, 583 466" stroke="rgba(232,254,255,.48)" stroke-width="1.2" />
+
+                  <path d="M158 158 L145 545M203 162 L190 545M248 166 L235 545M293 170 L280 545M338 174 L325 545M383 178 L370 545M428 182 L415 545M473 186 L460 545M518 190 L505 545" stroke="rgba(8,61,139,.42)" stroke-width="1.4" />
+                  <path d="M92 548 C212 505 470 512 612 548 L630 588 H54Z" fill="rgba(231,252,255,.42)" stroke="rgba(216,253,255,.72)" />
+                  <path d="M66 575 H624" stroke="#20e7ff" stroke-width="2" stroke-opacity="0.62" />
+                  <path d="M340 584 340 618" stroke="#eaffff" stroke-width="2" />
+                  <path d="M202 590 32 618M478 590 648 618" stroke="#20e7ff" stroke-width="2" stroke-opacity="0.64" />
+                </svg>
+
+                <div class="scan-line"></div>
+                <div class="beam"></div>
+
+                <div class="float-card card-one">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3" /></svg>
+                  <span>MarketPulse IQ</span>
+                </div>
+                <div class="float-card card-two">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                  <span>TipPulse Manager</span>
+                </div>
+                <div class="float-card card-three">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5.24V14a4 4 0 0 0 4 4h1" /><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5.24V14a4 4 0 0 1-4 4h-1" /><path d="M9 3v18M15 3v18M9 8H6M15 8h3M9 13H5M15 13h4" /></svg>
+                  <span>CaseWorth AI</span>
+                </div>
+                <div class="float-card card-four">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5" /><path d="M4 19h16" /><path d="m7 15 3-4 3 2 5-7" /><path d="M18 6h-4v4" /></svg>
+                  <span>Growth Systems</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="platforms" class="platforms">
+          <div class="shell">
+            <div class="section-line"></div>
+            <h2>Elegant Systems.<span>Real Business Impact.</span></h2>
+
+            <div class="platform-grid">
+              <article class="platform-card">
+                <div class="platform-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3" /></svg>
+                </div>
+                <h3>MarketPulse IQ</h3>
+                <p>AI Market Intelligence</p>
+                <div class="tags">
+                  <div class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></svg>Momentum Radar</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-5" /></svg>Risk Intelligence</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M4 19V5" /><path d="M4 19h16" /><path d="m7 15 3-4 3 2 5-7" /></svg>Profit Tracking</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M3 12h3l2 7 4-14 3 7h6" /></svg>Smart Signals</div>
+                </div>
+              </article>
+
+              <article class="platform-card">
+                <div class="platform-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                </div>
+                <h3>TipPulse Manager</h3>
+                <p>Workforce &amp; Tip Analytics</p>
+                <div class="tags">
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6" /></svg>Daily Tips</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>Team Reports</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-14.8 6.9L3 16" /><path d="M3 16h5v5" /><path d="M3 12A9 9 0 0 1 17.8 5.1L21 8" /><path d="M21 8h-5V3" /></svg>Multi-Store Sync</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z" /><path d="M14 2v5h5" /></svg>Payroll Ready</div>
+                </div>
+              </article>
+
+              <article class="platform-card">
+                <div class="platform-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5.24V14a4 4 0 0 0 4 4h1" /><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5.24V14a4 4 0 0 1-4 4h-1" /><path d="M9 3v18M15 3v18M9 8H6M15 8h3M9 13H5M15 13h4" /></svg>
+                </div>
+                <h3>CaseWorth AI</h3>
+                <p>Legal Intelligence Platform</p>
+                <div class="tags">
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg>Case Intake</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6" /></svg>Medical Timeline</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z" /><path d="M9 13h6M9 17h6" /></svg>AI Summaries</div>
+                  <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>Export Reports</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="footer" class="footer">
+        <div class="footer-mark"><span class="footer-logo">ov</span></div>
+        <p>Built by Ortiz Venture Holdings LLC ¬∑ Intelligent Software. Real Business Impact.</p>
+      </footer>
+    </div>
+  </body>
+</html>
